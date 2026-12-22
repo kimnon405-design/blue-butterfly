@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noha's Blue Butterfly 🦋</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #102e64, #030817 75%);
+  font-family: Georgia, serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  color: #a8dfff;
+  font-size: clamp(30px, 7vw, 55px);
+  text-shadow: 0 0 25px #008cff;
+}
+
+p {
+  color: #c3e8ff;
+  letter-spacing: 3px;
+}
+
+.butterfly {
+  font-size: 100px;
+  display: inline-block;
+  cursor: pointer;
+  filter: drop-shadow(0 0 25px #45aaff);
+  animation: fly 2s ease-in-out infinite;
+  transition: .4s;
+}
+
+.butterfly:hover {
+  transform: scale(1.5) rotate(15deg);
+}
+
+@keyframes fly {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-25px) rotate(8deg); }
+}
+
+.star {
+  position: absolute;
+  color: #b9eaff;
+  pointer-events: none;
+  animation: shine 2s infinite alternate;
+}
+
+@keyframes shine {
+  from { opacity: .2; }
+  to { opacity: 1; text-shadow: 0 0 15px #00aaff; }
+}
+
+button {
+  margin-top: 30px;
+  padding: 13px 25px;
+  border: 1px solid #80cfff;
+  border-radius: 30px;
+  color: white;
+  background: #164a80;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #267cc0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main>
+  <h1>Welcome, Noha ♡</h1>
+
+  <div class="butterfly" id="butterfly">🦋</div>
+
+  <p>YOUR LITTLE BLUE WORLD</p>
+
+  <button onclick="magic()">
+    Make a wish ✨
+  </button>
+
+  <p id="message"></p>
+</main>
+
+<script>
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.innerHTML = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.fontSize = Math.random() * 15 + 5 + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  document.body.appendChild(star);
+}
+
+function magic() {
+  document.getElementById("message").innerText =
+    "May your dreams shine like the stars! 💙";
+}
+</script>
+
+</body>
+</html>
